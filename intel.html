@@ -626,5 +626,6 @@ document.querySelectorAll('.deal-count').forEach(function(el){var end=new Date(e
 if(ms<=0){el.textContent=isEn?'Ended':'已完結';el.classList.add('ended');}else if(days<=1){el.textContent=isEn?'Last day':'最後一日';}else{el.textContent=isEn?(days+' days left'):('剩餘 '+days+' 日');}});}
 run();document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.lang-btn-dt,.mobile-lang-tag,[onclick*="Lang"]'))setTimeout(run,50);});})();
 </script>
+<script src="site-content-v1.js" defer></script>
 </body>
 </html>
