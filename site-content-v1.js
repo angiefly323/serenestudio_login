@@ -140,6 +140,7 @@
     var F=fees(d),S=d.shipping;
     if(F.length)window.SERENE_FEES=F;
     if(S&&S.first_hkd>0)window.SERENE_SHIP=S;
+    if(d.rate>=50&&d.rate<=500){window.SERENE_RATE=d.rate;var er=document.getElementById('exchangeRate');if(er)er.value=d.rate;}
     var tables=$$('table.ptable');
     tables.forEach(function(t){
       var cap=(t.caption&&t.caption.textContent)||'';
