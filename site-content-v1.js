@@ -180,6 +180,27 @@
     var ev;$$('input[type=number]').slice(0,1).forEach(function(i){try{ev=new Event('input',{bubbles:true});i.dispatchEvent(ev);}catch(e){}});
   }
 
+  /* ---------- 首頁封面輪播 ---------- */
+  function imgSrc(v){v=v||'';return /^https:\/\/[^\s"'<>]+$/.test(v)||/^[a-z0-9_\/-]+\.(jpg|jpeg|png|webp)$/i.test(v)?v:'';}
+  function renderCover(d){
+    var root=$('#coverCarousel'),c=d.cover;if(!root||!c)return;
+    var cap=root.parentNode&&$('.caption',root.parentNode);
+    if(cap&&c.title)cap.textContent='— '+c.title;
+    var slides=(c.slides||[]).filter(function(s){return imgSrc(s.img);}).slice(0,5);
+    if(!slides.length)return;
+    var track=$('.cc-track',root),dots=$('.cc-dots',root);if(!track)return;
+    track.innerHTML=slides.map(function(s,k){
+      var img='<img src="'+esc(imgSrc(s.img))+'" alt="'+esc(s.alt)+'" width="1080" height="1350"'+(k?' loading="lazy"':'')+'>';
+      var cls='cc-slide'+(k?'':' is-active'),l=safeLink(s.link);
+      return l?'<a class="'+cls+'" href="'+esc(l)+'" target="_blank" rel="noopener">'+img+'</a>':'<div class="'+cls+'">'+img+'</div>';
+    }).join('');
+    if(dots)dots.innerHTML=slides.map(function(s,k){return '<button type="button"'+(k?'':' class="is-active"')+' aria-label="第 '+(k+1)+' 張"></button>';}).join('');
+    var many=slides.length>1;
+    $$('.cc-arrow',root).forEach(function(b){b.style.display=many?'':'none';});
+    if(dots)dots.style.display=many?'':'none';
+    if(typeof window.sereneCoverInit==='function')window.sereneCoverInit();
+  }
+
   /* ---------- 首頁 Q&A ---------- */
   function renderFaq(d){
     var box=$('.faq');if(!box||!d.faq||!d.faq.length)return;
@@ -191,7 +212,7 @@
 
   function render(d){
     window.SERENE_CONTENT=d;
-    [renderNews,renderDealsPublic,renderDealsMember,renderSitesPublic,renderSitesMember,renderPricing,renderFaq]
+    [renderNews,renderCover,renderDealsPublic,renderDealsMember,renderSitesPublic,renderSitesMember,renderPricing,renderFaq]
       .forEach(function(fn){try{fn(d);}catch(e){if(window.console)console.warn('[site-content]',fn.name,e);}});
   }
   function load(){
