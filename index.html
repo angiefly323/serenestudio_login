@@ -321,20 +321,22 @@ footer a{margin-right:16px}
 <script>
 (function(){
   var root=document.getElementById('coverCarousel'); if(!root) return;
-  var slides=root.querySelectorAll('.cc-slide'), dots=root.querySelectorAll('.cc-dots button'), i=0, timer=null, x0=null;
-  function go(n){ i=(n+slides.length)%slides.length;
+  var slides=[], dots=[], i=0, timer=null, x0=null;
+  function go(n){ if(!slides.length) return; i=(n+slides.length)%slides.length;
     slides.forEach(function(s,k){s.classList.toggle('is-active',k===i)});
     dots.forEach(function(d,k){d.classList.toggle('is-active',k===i)}); }
-  function start(){ stop(); timer=setInterval(function(){go(i+1)},5000); }
   function stop(){ if(timer){clearInterval(timer);timer=null;} }
+  function start(){ stop(); if(slides.length>1) timer=setInterval(function(){go(i+1)},5000); }
+  function init(){ /* site-content-v1.js 換完圖會再叫一次 */
+    slides=[].slice.call(root.querySelectorAll('.cc-slide')); dots=[].slice.call(root.querySelectorAll('.cc-dots button'));
+    dots.forEach(function(d,k){d.onclick=function(){go(k);start();};}); go(0); start(); }
   root.querySelector('.cc-prev').addEventListener('click',function(){go(i-1);start();});
   root.querySelector('.cc-next').addEventListener('click',function(){go(i+1);start();});
-  dots.forEach(function(d,k){d.addEventListener('click',function(){go(k);start();});});
   root.addEventListener('mouseenter',stop); root.addEventListener('mouseleave',start);
   root.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;stop();},{passive:true});
   root.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0;
     if(Math.abs(dx)>40){ go(dx<0?i+1:i-1); e.preventDefault(); } x0=null; start(); });
-  start();
+  window.sereneCoverInit=init; init();
 })();
 </script>
 <script src="site-content-v1.js" defer></script>
