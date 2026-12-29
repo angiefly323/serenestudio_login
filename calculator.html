@@ -453,18 +453,22 @@
                 document.getElementById('badge-1').classList.add('active');
             }
 
+            if (window.SERENE_FEES && window.SERENE_FEES.length && qty >= 1) { window.SERENE_FEES.forEach(function (r) { if (qty >= r.min_qty) feePerItem = r.krw; }); }
+
             const productHkd = krwPrice / rate;
             const totalServiceFeeKrw = feePerItem * qty;
             const serviceFeeHkd = totalServiceFeeKrw / rate;
 
+            const _ship = window.SERENE_SHIP || { first_hkd: 24, extra_hkd: 15 };
+
             let shippingFee = 0;
             if (weight > 0) {
                 if (weight <= 0.5) {
-                    shippingFee = 24;
+                    shippingFee = _ship.first_hkd;
                 } else {
                     const extraWeight = weight - 0.5;
                     const extraUnits = Math.ceil(extraWeight / 0.5);
-                    shippingFee = 24 + (extraUnits * 15);
+                    shippingFee = _ship.first_hkd + (extraUnits * _ship.extra_hkd);
                 }
             }
 
@@ -527,5 +531,6 @@
             window.location.href = 'login.html';
         }
     </script>
+<script src="site-content-v1.js" defer></script>
 </body>
 </html>
