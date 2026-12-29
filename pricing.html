@@ -186,7 +186,7 @@ footer a{margin-right:16px}
         <div class="l"><span>國際運費</span><span id="rShip">–</span></div>
         <div class="t"><span>預計總額</span><b id="rTotal">–</b></div>
         <p class="tip" id="rTip" hidden></p>
-        <p class="small" style="margin-top:12px">以 1 HKD = ₩165 估算，實際以報價為準。</p>
+        <p class="small" style="margin-top:12px" id="rRate">以 1 HKD = ₩165 估算，實際以報價為準。</p>
       </div>
     </div>
   </section>
@@ -207,14 +207,16 @@ footer a{margin-right:16px}
 <script>
 /* 試算：同 calculator.html 相同公式 */
 (function(){
-  var RATE=165, $=function(i){return document.getElementById(i);};
+  var $=function(i){return document.getElementById(i);};
+  function rate(){var r=+window.SERENE_RATE;return r>=50&&r<=500?r:165;}
   function fee(q){var T=window.SERENE_FEES;if(T&&T.length){var v=T[0].krw;T.forEach(function(r){if(q>=r.min_qty)v=r.krw;});return v;}return q>=20?3500:q>=10?4000:q>=5?4500:5000;}
   function next(q){return q<5?[5,4500]:q<10?[10,4000]:q<20?[20,3500]:null;}
   function ship(kg){var S=window.SERENE_SHIP,A=S?S.first_hkd:24,B=S?S.extra_hkd:15;if(kg<=0)return 0;if(kg<=0.5)return A;return A+Math.ceil((kg-0.5)/0.5)*B;}
   function hk(n){return "HK$ "+n.toFixed(2);}
   function calc(){
     var krw=parseFloat($("cKrw").value)||0, q=Math.max(parseInt($("cQty").value)||0,0), kg=parseFloat($("cKg").value)||0;
-    var f=fee(q), item=krw/RATE, svc=f*q/RATE, s=ship(kg);
+    var R=rate(), f=fee(q), item=krw/R, svc=f*q/R, s=ship(kg);
+    $("rRate").textContent="以 1 HKD = ₩"+R+" 估算，實際以報價為準。";
     $("rItem").textContent=hk(item); $("rFee").textContent=hk(svc); $("rShip").textContent=hk(s);
     $("rFeeNote").textContent=q?"(₩"+f.toLocaleString()+" × "+q+")":"";
     $("rTotal").textContent=hk(item+svc+s);
