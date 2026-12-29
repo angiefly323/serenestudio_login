@@ -401,16 +401,21 @@ section#guide{padding-top:32px}
 </div>
 
 <script>
-/* 通知欄：輪流顯示 + 可關閉（記住關閉狀態，直至 ANNOUNCE_VERSION 改變） */
+/* 通知欄：輪流顯示 + 可關閉（記住關閉狀態，直至內容改變）；admin 內容由 site-content-v1.js 經 sereneAnnounceInit 傳入 */
 (function(){
-  var bar=document.getElementById('announce'), el=document.getElementById('annText');
-  var list=(typeof ANNOUNCEMENTS!=='undefined'?ANNOUNCEMENTS:[]).filter(function(a){return a.text && a.text.charAt(0)!=='[';});
-  if(!bar||!list.length||localStorage.getItem('serene_announce_closed')===ANNOUNCE_VERSION){ if(bar) bar.remove(); return; }
-  var i=0;
-  function show(){ var a=list[i]; el.textContent=a.text; if(a.link){el.href=a.link;el.target='_blank';el.rel='noopener';}else{el.removeAttribute('href');} el.classList.remove('fade'); void el.offsetWidth; el.classList.add('fade'); }
-  show();
-  if(list.length>1) setInterval(function(){ i=(i+1)%list.length; show(); },4500);
-  window.closeAnnounce=function(){ localStorage.setItem('serene_announce_closed',ANNOUNCE_VERSION); bar.remove(); };
+  var bar=document.getElementById('announce'), el=document.getElementById('annText'), timer=null, ver=ANNOUNCE_VERSION;
+  function init(src,v){
+    if(!bar||!el) return; ver=v; if(timer){clearInterval(timer);timer=null;}
+    var list=(src||[]).filter(function(a){return a.text && a.text.charAt(0)!=='[';});
+    if(!list.length||localStorage.getItem('serene_announce_closed')===ver){ bar.style.display='none'; return; }
+    bar.style.display=''; var i=0;
+    function show(){ var a=list[i]; el.textContent=a.text; if(a.link){el.href=a.link;el.target='_blank';el.rel='noopener';}else{el.removeAttribute('href');} el.classList.remove('fade'); void el.offsetWidth; el.classList.add('fade'); }
+    show();
+    if(list.length>1) timer=setInterval(function(){ i=(i+1)%list.length; show(); },4500);
+  }
+  window.closeAnnounce=function(){ localStorage.setItem('serene_announce_closed',ver); if(timer)clearInterval(timer); if(bar) bar.style.display='none'; };
+  window.sereneAnnounceInit=init;
+  init(typeof ANNOUNCEMENTS!=='undefined'?ANNOUNCEMENTS:[], ANNOUNCE_VERSION);
 })();
 </script>
 <script>
@@ -435,6 +440,7 @@ function filterCategory(cat,btn){
   m.querySelector('[data-lang="en"]').addEventListener('click',function(){ close(); (window.showToast||alert)('English version coming soon｜英文版即將推出'); });
 })();
 </script>
+<script src="site-content-v1.js" defer></script>
 </body>
 
 
