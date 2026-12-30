@@ -30,7 +30,7 @@ function payBlock(box){
   '<div class="ss-pay-item">'+ico('fps','')+'<div><b'+t('FPS 轉數快','FPS',e)+'</b><small'+t('即時到賬','Instant transfer',e)+'</small></div></div>'+
   '<div class="ss-pay-item">'+ico('wallet','')+'<div><b>PayMe</b><small'+t('HSBC PayMe 電子錢包','HSBC PayMe e-wallet',e)+'</small></div></div>'+
   '<div class="ss-pay-item">'+ico('bank','')+'<div><b'+t('銀行轉賬','Bank Transfer',e)+'</b><small'+t('網上銀行／ATM','Online banking / ATM',e)+'</small></div></div>'+
-  '</div><p class="ss-pay-note"'+t('收款帳號會喺報價後經 WhatsApp 私下提供；付款後請 WhatsApp 傳送入數紙，並註明訂單或集運單號。','Payment account details are sent privately on WhatsApp with your quote. After paying, please WhatsApp us the receipt with your order or shipment number.',e)+'</p></div>';
+  '</div><p class="ss-pay-note"'+t('收款帳號會在報價後經 WhatsApp 私下提供；付款後請經 WhatsApp 傳送入數紙，並註明訂單或集運單號。','Payment account details are sent privately on WhatsApp with your quote. After paying, please WhatsApp us the receipt with your order or shipment number.',e)+'</p></div>';
 }
 function init(){
   if(!document.getElementById('ss-icons-sprite')){var d=document.createElement('div');d.id='ss-icons-sprite';d.innerHTML=SPRITE;document.body.insertBefore(d,document.body.firstChild);
